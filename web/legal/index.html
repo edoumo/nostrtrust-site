@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mentions legales du site NostrTrust / NostrGuard - editeur, hebergeur, contact.">
+  <title>NostrTrust - Mentions legales</title>
+  <script>
+  (function() {
+    const stored = localStorage.getItem('nostrtrust_theme');
+    const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070812;
+      --panel: #0f1427;
+      --panel2: #141a31;
+      --text: #f4f7ff;
+      --muted: #a8b1ca;
+      --soft: #cfd6ea;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --line: #27304d;
+      --danger: #fb7185;
+      --shadow: rgba(0, 0, 0, .35);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .30), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .14), transparent 28rem),
+        linear-gradient(180deg, #070812 0%, #080b18 62%, #05060d 100%);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel2: #f0f2f7;
+      --text: #0f1220;
+      --muted: #4b556e;
+      --soft: #37405a;
+      --accent: #7c3aed;
+      --accent2: #0891b2;
+      --ok: #059669;
+      --line: #d1d5e3;
+      --danger: #e11d48;
+      --shadow: rgba(0, 0, 0, .08);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .10), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .06), transparent 28rem),
+        linear-gradient(180deg, #f7f8fb 0%, #ffffff 62%, #eef0f6 100%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0 18px; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.03em; }
+    .mark { width: 38px; height: 38px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 18px 50px rgba(139,92,246,.35); }
+    .navlinks { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: .95rem; }
+    .navlinks a { color: var(--soft); text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+    .langsel {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .langsel option { background: var(--panel); color: var(--text); }
+    .theme-toggle {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    main { padding: 24px 0 48px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin: 0 0 8px; }
+    .meta { color: var(--muted); margin-bottom: 32px; font-size: .95rem; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; color: var(--accent); }
+    p, li { color: var(--soft); line-height: 1.75; }
+    .panel { border: 1px solid var(--line); border-radius: 22px; padding: 24px; background: rgba(255,255,255,.035); margin: 20px 0; }
+    footer { padding: 48px 0 64px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 48px; }
+    .lang-switch { display: flex; gap: 10px; margin-bottom: 24px; }
+    .lang-btn { border: 1px solid var(--line); border-radius: 10px; padding: .4rem .9rem; background: rgba(255,255,255,.04); color: var(--muted); cursor: pointer; font-size: .9rem; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    html[data-theme="light"] .panel { background: rgba(0,0,0,.03); }
+    html[data-theme="light"] .lang-btn { background: rgba(0,0,0,.04); }
+    html[data-theme="light"] .lang-btn.active { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a href="/" class="brand" style="text-decoration:none;"><span class="mark" aria-hidden="true"></span><span>NostrTrust</span></a>
+      <div class="navlinks">
+        <a href="/">Accueil</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="themeIcon">🌙</span></button>
+        <select id="langSelector" class="langsel" aria-label="Select language">
+          <option value="fr" selected>🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="pt">🇵🇹 Português</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="switchLang('fr')">Français</button>
+      <button class="lang-btn" onclick="switchLang('en')">English</button>
+    </div>
+
+    <!-- FR -->
+    <div class="lang-block active" data-lang="fr">
+      <h1>Mentions legales</h1>
+      <p class="meta">Conformement aux articles 6-III et 19 de la loi n&deg; 2004-575 du 21 juin 2004 pour la confiance dans l'economie numerique (LCEN).</p>
+
+      <h2>Editeur du site</h2>
+      <div class="panel">
+        <p><strong>Edouard Morency</strong><br>
+        Entrepreneur individuel<br>
+        Adresse : 22b rue de Romainville, 75019 Paris, France<br>
+        Email : diane@mitcia.fr<br>
+        Site web : nostrtrust.io</p>
+      </div>
+
+      <h2>Hebergement</h2>
+      <div class="panel">
+        <p>Le Service est heberge sur une infrastructure privee (&laquo;&nbsp;homelab&nbsp;&raquo;) situee en France metropolitaine.<br>
+        Les serveurs sont operes par Edouard Morency sur du materiel dedie.<br>
+        Le trafic public transite par Cloudflare (protection DDoS, pare-feu, chiffrement TLS).</p>
+      </div>
+
+      <h2>Propriete intellectuelle</h2>
+      <p>Le Service est developpe de maniere privee par NostrTrust / Edouard Morency.</p>
+      <p>La marque &laquo;&nbsp;NostrTrust&nbsp;&raquo; et le design du site sont la propriete d'Edouard Morency.</p>
+
+      <h2>Donnees personnelles</h2>
+      <p>Le traitement des donnees personnelles est detaille dans notre <a href="/privacy/">Politique de confidentialite</a>. Conformement a la loi Informatique et Libertes et au RGPD, vous disposez d'un droit d'acces, de rectification et de suppression de vos donnees. Vous pouvez exercer ces droits en nous contactant a : diane@mitcia.fr.</p>
+
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise aucun cookie publicitaire. Les seules informations stockees localement dans votre navigateur (localStorage) concernent vos preferences d'affichage (theme sombre/clair, langue). Aucune donnee personnelle n'est transmise a des tiers via ces preferences. Voir notre <a href="/privacy/">Politique de confidentialite</a> pour plus de details.</p>
+
+      <h2>Limitation de responsabilite</h2>
+      <p>L'editeur s'efforce de fournir des informations exactes et a jour, mais ne saurait garantir l'absence d'erreurs ou d'omissions. Les alertes generees par le moteur NostrGuard constituent des indications et non des constats definitifs. L'utilisateur reste responsable de la verification des informations avant toute action.</p>
+
+      <h2>Liens externes</h2>
+      <p>Le site contient des liens vers le protocole Nostr et ses ressources. L'editeur n'exerce aucun controle sur ces contenus externes et decline toute responsabilite quant a leur exactitude ou leur disponibilite.</p>
+
+      <h2>Contact</h2>
+      <p>Pour toute question relative aux mentions legales : <strong>diane@mitcia.fr</strong></p>
+    </div>
+
+    <!-- EN -->
+    <div class="lang-block" data-lang="en">
+      <h1>Legal Notice</h1>
+      <p class="meta">In compliance with French law n&deg; 2004-575 of June 21, 2004, for confidence in the digital economy (LCEN).</p>
+
+      <h2>Site Publisher</h2>
+      <div class="panel">
+        <p><strong>Edouard Morency</strong><br>
+        Sole proprietor<br>
+        Address: 22b rue de Romainville, 75019 Paris, France<br>
+        Email: diane@mitcia.fr<br>
+        Website: nostrtrust.io</p>
+      </div>
+
+      <h2>Hosting</h2>
+      <div class="panel">
+        <p>The Service is hosted on private infrastructure ("homelab") located in metropolitan France.<br>
+        Servers are operated by Edouard Morency on dedicated hardware.<br>
+        Public traffic passes through Cloudflare (DDoS protection, firewall, TLS encryption).</p>
+      </div>
+
+      <h2>Intellectual Property</h2>
+      <p>The Service is developed privately by NostrTrust / Edouard Morency.</p>
+      <p>The "NostrTrust" trademark and site design are the property of Edouard Morency.</p>
+
+      <h2>Personal Data</h2>
+      <p>Personal data processing is detailed in our <a href="/privacy/">Privacy Policy</a>. In compliance with French data protection law and GDPR, you have the right to access, rectify, and delete your data. You can exercise these rights by contacting us at: diane@mitcia.fr.</p>
+
+      <h2>Cookies</h2>
+      <p>This site uses no advertising cookies. The only information stored locally in your browser (localStorage) concerns your display preferences (dark/light theme, language). No personal data is transmitted to third parties via these preferences. See our <a href="/privacy/">Privacy Policy</a> for details.</p>
+
+      <h2>Limitation of Liability</h2>
+      <p>The publisher strives to provide accurate and up-to-date information but cannot guarantee the absence of errors or omissions. Alerts generated by the NostrGuard engine are indications, not definitive findings. The user remains responsible for verifying information before taking any action.</p>
+
+      <h2>External Links</h2>
+      <p>The site contains links to the Nostr protocol and its resources. The publisher has no control over these external contents and disclaims any responsibility for their accuracy or availability.</p>
+
+      <h2>Contact</h2>
+      <p>For any questions regarding this legal notice: <strong>diane@mitcia.fr</strong></p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p><a href="/">NostrTrust / NostrGuard</a> &mdash; <a href="/privacy/">Privacy</a> &mdash; <a href="/terms/">Terms of Service</a> &mdash; <a href="/legal/">Legal Notice</a></p>
+  </footer>
+
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-block').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      const block = document.querySelector(`.lang-block[data-lang="${lang}"]`);
+      const btn = document.querySelector(`.lang-btn[onclick="switchLang('${lang}')"]`);
+      if (block) block.classList.add('active');
+      if (btn) btn.classList.add('active');
+      document.getElementById('langSelector').value = lang;
+    }
+    document.getElementById('langSelector').addEventListener('change', function() {
+      switchLang(this.value);
+    });
+
+    (function() {
+      const themeIcon = document.getElementById('themeIcon');
+      const themeToggle = document.getElementById('themeToggle');
+      function updateTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+      }
+      themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('nostrtrust_theme', next);
+        updateTheme(next);
+      });
+      const stored = localStorage.getItem('nostrtrust_theme');
+      if (stored) updateTheme(stored);
+    })();
+  </script>
+</body>
+</html>

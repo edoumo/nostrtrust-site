@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conditions generales d'utilisation de NostrTrust / NostrGuard.">
+  <title>NostrTrust - Conditions generales d'utilisation</title>
+  <script>
+  (function() {
+    const stored = localStorage.getItem('nostrtrust_theme');
+    const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070812;
+      --panel: #0f1427;
+      --panel2: #141a31;
+      --text: #f4f7ff;
+      --muted: #a8b1ca;
+      --soft: #cfd6ea;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --line: #27304d;
+      --danger: #fb7185;
+      --shadow: rgba(0, 0, 0, .35);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .30), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .14), transparent 28rem),
+        linear-gradient(180deg, #070812 0%, #080b18 62%, #05060d 100%);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel2: #f0f2f7;
+      --text: #0f1220;
+      --muted: #4b556e;
+      --soft: #37405a;
+      --accent: #7c3aed;
+      --accent2: #0891b2;
+      --ok: #059669;
+      --line: #d1d5e3;
+      --danger: #e11d48;
+      --shadow: rgba(0, 0, 0, .08);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .10), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .06), transparent 28rem),
+        linear-gradient(180deg, #f7f8fb 0%, #ffffff 62%, #eef0f6 100%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0 18px; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.03em; }
+    .mark { width: 38px; height: 38px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 18px 50px rgba(139,92,246,.35); }
+    .navlinks { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: .95rem; }
+    .navlinks a { color: var(--soft); text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+    .langsel {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .langsel option { background: var(--panel); color: var(--text); }
+    .theme-toggle {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    main { padding: 24px 0 48px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin: 0 0 8px; }
+    .meta { color: var(--muted); margin-bottom: 32px; font-size: .95rem; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; color: var(--accent); }
+    p, li { color: var(--soft); line-height: 1.75; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .panel { border: 1px solid var(--line); border-radius: 22px; padding: 24px; background: rgba(255,255,255,.035); margin: 20px 0; }
+    footer { padding: 48px 0 64px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 48px; }
+    .lang-switch { display: flex; gap: 10px; margin-bottom: 24px; }
+    .lang-btn { border: 1px solid var(--line); border-radius: 10px; padding: .4rem .9rem; background: rgba(255,255,255,.04); color: var(--muted); cursor: pointer; font-size: .9rem; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    html[data-theme="light"] .panel { background: rgba(0,0,0,.03); }
+    html[data-theme="light"] .lang-btn { background: rgba(0,0,0,.04); }
+    html[data-theme="light"] .lang-btn.active { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a href="/" class="brand" style="text-decoration:none;"><span class="mark" aria-hidden="true"></span><span>NostrTrust</span></a>
+      <div class="navlinks">
+        <a href="/">Accueil</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="themeIcon">🌙</span></button>
+        <select id="langSelector" class="langsel" aria-label="Select language">
+          <option value="fr" selected>🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="pt">🇵🇹 Português</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="switchLang('fr')">Français</button>
+      <button class="lang-btn" onclick="switchLang('en')">English</button>
+    </div>
+
+    <!-- FR -->
+    <div class="lang-block active" data-lang="fr">
+      <h1>Conditions generales d'utilisation</h1>
+      <p class="meta">Derniere mise a jour : 14 juin 2026</p>
+
+      <h2>1. Objet</h2>
+      <p>Les presentes conditions generales d'utilisation (&laquo;&nbsp;CGU&nbsp;&raquo;) definissent les modalites d'acces et d'utilisation du Service NostrTrust / NostrGuard (ci-apres &laquo;&nbsp;le Service&nbsp;&raquo;), accessible via le site nostrtrust.io et ses eventuelles extensions.</p>
+
+      <h2>2. Acceptation</h2>
+      <p>L'acces et l'utilisation du Service impliquent l'acceptation sans reserve des presentes CGU. Si vous n'acceptez pas ces conditions, veuillez ne pas utiliser le Service.</p>
+
+      <h2>3. Description du Service</h2>
+      <p>NostrTrust est une couche de protection de confiance et d'identite pour le protocole Nostr. Le premier produit, NostrGuard, surveille les signaux publics pour detecter les profils usurpateurs, les fausses revendications NIP-05 et les changements de compte suspects.</p>
+      <p>Le Service est actuellement en phase de pre-lancement (&laquo;&nbsp;early access&nbsp;&raquo;). Les fonctionnalites peuvent evoluer sans preavis.</p>
+
+      <h2>4. Inscription et acces anticipe</h2>
+      <p>L'inscription a la liste d'acces anticipe est gratuite et volontaire. Elle necessite une adresse email valide. En vous inscrivant, vous acceptez de recevoir des communications relatives au lancement et a l'evolution du Service.</p>
+      <p>NostrTrust se reserve le droit de refuser ou de limiter l'acces au Service en cas d'usage abusif ou de violation des presentes CGU.</p>
+
+      <h2>5. Propriete intellectuelle</h2>
+      <p>Tous les elements du Service (code source, design, textes, marques) sont la propriete de NostrTrust / Edouard Morency, sauf mention contraire. Le Service est developpe de maniere privee.</p>
+
+      <h2>6. Responsabilite</h2>
+      <p>Le Service est fourni &laquo;&nbsp;en l'etat&nbsp;&raquo; (&laquo;&nbsp;as is&nbsp;&raquo;). NostrTrust s'efforce de fournir des informations exactes et des alertes pertinentes, mais ne saurait etre tenue responsable :</p>
+      <ul>
+        <li>des decisions prises sur la base des alertes emises par le Service ;</li>
+        <li>des interruptions temporaires du Service (maintenance, incidents techniques) ;</li>
+        <li>du contenu de sites tiers lies au Service.</li>
+      </ul>
+
+      <h2>7. Obligations de l'utilisateur</h2>
+      <p>L'utilisateur s'engage a :</p>
+      <ul>
+        <li>fournir des informations exactes lors de l'inscription ;</li>
+        <li>ne pas utiliser le Service a des fins illicites ou frauduleuses ;</li>
+        <li>ne pas tenter de porter atteinte a la securite ou a l'integrite du Service.</li>
+      </ul>
+
+      <h2>8. Suspension et resiliation</h2>
+      <p>En cas de manquement grave aux presentes CGU, NostrTrust se reserve le droit de suspendre ou de resilier l'acces au Service sans preavis.</p>
+
+      <h2>9. Donnees personnelles</h2>
+      <p>Le traitement des donnees personnelles est regi par notre <a href="/privacy/">Politique de confidentialite</a>.</p>
+
+      <h2>10. Modification des CGU</h2>
+      <p>NostrTrust se reserve le droit de modifier les presentes CGU. Les utilisateurs seront informes des modifications substantielles par email ou via une notification sur le site.</p>
+
+      <h2>11. Droit applicable et juridiction</h2>
+      <p>Les presentes CGU sont soumises au droit francais. En cas de litige, les tribunaux francais seront competents, apres tentative de resolution amiable.</p>
+
+      <h2>12. Contact</h2>
+      <p>Pour toute question ou reclamation : <strong>diane@mitcia.fr</strong></p>
+    </div>
+
+    <!-- EN -->
+    <div class="lang-block" data-lang="en">
+      <h1>Terms of Service</h1>
+      <p class="meta">Last updated: June 14, 2026</p>
+
+      <h2>1. Purpose</h2>
+      <p>These Terms of Service ("Terms") define the conditions of access and use of the NostrTrust / NostrGuard Service ("the Service"), accessible via nostrtrust.io and its potential extensions.</p>
+
+      <h2>2. Acceptance</h2>
+      <p>Accessing and using the Service implies full acceptance of these Terms. If you do not accept these conditions, please do not use the Service.</p>
+
+      <h2>3. Service Description</h2>
+      <p>NostrTrust is a trust and identity protection layer for the Nostr protocol. The first product, NostrGuard, monitors public signals to detect impersonator profiles, fake NIP-05 claims, and suspicious account changes.</p>
+      <p>The Service is currently in pre-launch phase ("early access"). Features may evolve without notice.</p>
+
+      <h2>4. Registration and Early Access</h2>
+      <p>Early access registration is free and voluntary. It requires a valid email address. By registering, you agree to receive communications regarding the launch and evolution of the Service.</p>
+      <p>NostrTrust reserves the right to refuse or restrict access in case of abusive use or violation of these Terms.</p>
+
+      <h2>5. Intellectual Property</h2>
+      <p>All elements of the Service (source code, design, text, trademarks) are the property of NostrTrust / Edouard Morency, unless otherwise stated. The Service is developed privately.</p>
+
+      <h2>6. Liability</h2>
+      <p>The Service is provided "as is." NostrTrust strives to provide accurate information and relevant alerts but cannot be held liable for:</p>
+      <ul>
+        <li>decisions made based on alerts issued by the Service;</li>
+        <li>temporary Service interruptions (maintenance, technical incidents);</li>
+        <li>content of third-party sites linked to the Service.</li>
+      </ul>
+
+      <h2>7. User Obligations</h2>
+      <p>The user agrees to:</p>
+      <ul>
+        <li>provide accurate information during registration;</li>
+        <li>not use the Service for illegal or fraudulent purposes;</li>
+        <li>not attempt to compromise the security or integrity of the Service.</li>
+      </ul>
+
+      <h2>8. Suspension and Termination</h2>
+      <p>In the event of a serious breach of these Terms, NostrTrust reserves the right to suspend or terminate access to the Service without notice.</p>
+
+      <h2>9. Personal Data</h2>
+      <p>Personal data processing is governed by our <a href="/privacy/">Privacy Policy</a>.</p>
+
+      <h2>10. Changes to the Terms</h2>
+      <p>NostrTrust reserves the right to modify these Terms. Users will be informed of substantial changes by email or via a notice on the site.</p>
+
+      <h2>11. Governing Law and Jurisdiction</h2>
+      <p>These Terms are governed by French law. In case of dispute, French courts shall have jurisdiction, after attempting amicable resolution.</p>
+
+      <h2>12. Contact</h2>
+      <p>For any questions or complaints: <strong>diane@mitcia.fr</strong></p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p><a href="/">NostrTrust / NostrGuard</a> &mdash; <a href="/privacy/">Privacy</a> &mdash; <a href="/terms/">Terms of Service</a> &mdash; <a href="/legal/">Legal Notice</a></p>
+  </footer>
+
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-block').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      const block = document.querySelector(`.lang-block[data-lang="${lang}"]`);
+      const btn = document.querySelector(`.lang-btn[onclick="switchLang('${lang}')"]`);
+      if (block) block.classList.add('active');
+      if (btn) btn.classList.add('active');
+      document.getElementById('langSelector').value = lang;
+    }
+    document.getElementById('langSelector').addEventListener('change', function() {
+      switchLang(this.value);
+    });
+
+    (function() {
+      const themeIcon = document.getElementById('themeIcon');
+      const themeToggle = document.getElementById('themeToggle');
+      function updateTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+      }
+      themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('nostrtrust_theme', next);
+        updateTheme(next);
+      });
+      const stored = localStorage.getItem('nostrtrust_theme');
+      if (stored) updateTheme(stored);
+    })();
+  </script>
+</body>
+</html>

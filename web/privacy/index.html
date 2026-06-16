@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Politique de confidentialite de NostrTrust / NostrGuard - traitement des donnees personnelles, RGPD.">
+  <title>NostrTrust - Politique de confidentialite</title>
+  <script>
+  (function() {
+    const stored = localStorage.getItem('nostrtrust_theme');
+    const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070812;
+      --panel: #0f1427;
+      --panel2: #141a31;
+      --text: #f4f7ff;
+      --muted: #a8b1ca;
+      --soft: #cfd6ea;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --line: #27304d;
+      --danger: #fb7185;
+      --shadow: rgba(0, 0, 0, .35);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .30), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .14), transparent 28rem),
+        linear-gradient(180deg, #070812 0%, #080b18 62%, #05060d 100%);
+      --pill-border: rgba(139,92,246,.42);
+      --pill-text: #ddd6fe;
+      --pill-bg: rgba(139,92,246,.13);
+      --tag-text: #bfdbfe;
+      --tag-bg: rgba(34,211,238,.10);
+      --tag-border: rgba(34,211,238,.25);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel2: #f0f2f7;
+      --text: #0f1220;
+      --muted: #4b556e;
+      --soft: #37405a;
+      --accent: #7c3aed;
+      --accent2: #0891b2;
+      --ok: #059669;
+      --line: #d1d5e3;
+      --danger: #e11d48;
+      --shadow: rgba(0, 0, 0, .08);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .10), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .06), transparent 28rem),
+        linear-gradient(180deg, #f7f8fb 0%, #ffffff 62%, #eef0f6 100%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+    }
+    a { color: var(--accent); }
+    .wrap { width: min(900px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0 18px; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.03em; }
+    .mark { width: 38px; height: 38px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 18px 50px rgba(139,92,246,.35); }
+    .navlinks { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: .95rem; }
+    .navlinks a { color: var(--soft); text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+    .nav-cta { text-decoration: none; font-weight: 800; color: var(--text); background: linear-gradient(135deg, var(--accent), #6d28d9); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: .4rem .8rem; }
+    .nav-cta:hover { color: #fff; }
+    .langsel {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .langsel option { background: var(--panel); color: var(--text); }
+    .theme-toggle {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    main { padding: 24px 0 48px; }
+    h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; margin: 0 0 8px; }
+    .meta { color: var(--muted); margin-bottom: 32px; font-size: .95rem; }
+    h2 { font-size: 1.3rem; margin: 32px 0 12px; color: var(--accent); }
+    h3 { font-size: 1.1rem; margin: 24px 0 8px; }
+    p, li { color: var(--soft); line-height: 1.75; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .panel { border: 1px solid var(--line); border-radius: 22px; padding: 24px; background: rgba(255,255,255,.035); margin: 20px 0; }
+    footer { padding: 48px 0 64px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 48px; }
+    .lang-switch { display: flex; gap: 10px; margin-bottom: 24px; }
+    .lang-btn { border: 1px solid var(--line); border-radius: 10px; padding: .4rem .9rem; background: rgba(255,255,255,.04); color: var(--muted); cursor: pointer; font-size: .9rem; }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .lang-block { display: none; }
+    .lang-block.active { display: block; }
+    html[data-theme="light"] .panel { background: rgba(0,0,0,.03); }
+    html[data-theme="light"] .lang-btn { background: rgba(0,0,0,.04); }
+    html[data-theme="light"] .lang-btn.active { background: var(--accent); color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <a href="/" class="brand" style="text-decoration:none;"><span class="mark" aria-hidden="true"></span><span>NostrTrust</span></a>
+      <div class="navlinks">
+        <a href="/">Accueil</a>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><span id="themeIcon">🌙</span></button>
+        <select id="langSelector" class="langsel" aria-label="Select language">
+          <option value="fr" selected>🇫🇷 Français</option>
+          <option value="en">🇬🇧 English</option>
+          <option value="es">🇪🇸 Español</option>
+          <option value="de">🇩🇪 Deutsch</option>
+          <option value="it">🇮🇹 Italiano</option>
+          <option value="pt">🇵🇹 Português</option>
+          <option value="zh">🇨🇳 中文</option>
+          <option value="ja">🇯🇵 日本語</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="switchLang('fr')">Français</button>
+      <button class="lang-btn" onclick="switchLang('en')">English</button>
+    </div>
+
+    <!-- FR -->
+    <div class="lang-block active" data-lang="fr">
+      <h1>Politique de confidentialite</h1>
+      <p class="meta">Derniere mise a jour : 14 juin 2026</p>
+
+      <h2>1. Introduction</h2>
+      <p>NostrTrust / NostrGuard (&laquo;&nbsp;le Service&nbsp;&raquo;) s'engage a proteger la vie privee de ses utilisateurs. Cette politique de confidentialite explique comment nous collectons, utilisons, stockons et protegeons vos donnees personnelles, conformement au Reglement general sur la protection des donnees (RGPD) et a la loi Informatique et Libertes.</p>
+
+      <h2>2. Responsable du traitement</h2>
+      <div class="panel">
+        <p><strong>Edouard Morency</strong><br>
+        Contact : diane@mitcia.fr<br>
+        Site : nostrtrust.io</p>
+      </div>
+
+      <h2>3. Donnees collectees</h2>
+      <p>Dans le cadre de l'acces anticipe et du fonctionnement du Service, nous collectons les donnees suivantes :</p>
+      <ul>
+        <li><strong>Adresse email</strong> : lors de l'inscription a la liste d'acces anticipe (formulaire /early-access).</li>
+        <li><strong>Identifiants Nostr (npub, NIP-05)</strong> : si vous choisissez de les fournir, pour adapter le service a votre profil.</li>
+        <li><strong>Cas d'usage declare</strong> : createur, organisation, moderateur ou autre.</li>
+        <li><strong>Langue preferee</strong> : pour l'affichage du site.</li>
+        <li><strong>Donnees techniques de navigation</strong> : adresse IP (hash SHA-256 uniquement pour le rate limiting, non conservee en clair), user-agent, horodatage des requetes.</li>
+      </ul>
+
+      <h2>4. Finalites du traitement</h2>
+      <p>Vos donnees sont collectees pour les finalites suivantes :</p>
+      <ul>
+        <li>Gerer les inscriptions a la liste d'acces anticipe et vous contacter lors du lancement ;</li>
+        <li>Adapter le Service a vos besoins (langue, cas d'usage) ;</li>
+        <li>Proteger le Service contre les abus (rate limiting, detection de soumissions frauduleuses) ;</li>
+        <li>Ameliorer le Service (statistiques anonymes de frequentation).</li>
+      </ul>
+
+      <h2>5. Base legale</h2>
+      <p>Le traitement repose sur :</p>
+      <ul>
+        <li><strong>Votre consentement</strong> (article 6.1.a du RGPD) pour l'inscription a la liste d'acces anticipe ;</li>
+        <li><strong>Notre interet legitime</strong> (article 6.1.f) pour la securite du Service et les statistiques anonymes.</li>
+      </ul>
+
+      <h2>6. Duree de conservation</h2>
+      <ul>
+        <li><strong>Emails d'inscription</strong> : 3 ans a compter de la derniere interaction, ou jusqu'a retrait du consentement.</li>
+        <li><strong>Hashes d'IP (rate limiting)</strong> : 10 minutes glissantes (stockage memoire uniquement).</li>
+        <li><strong>Logs techniques</strong> : 30 jours maximum.</li>
+      </ul>
+
+      <h2>7. Destinataires des donnees</h2>
+      <p>Vos donnees sont uniquement traitees par l'equipe NostrTrust. Elles ne sont ni vendues, ni louees, ni partagees avec des tiers, sauf obligation legale.</p>
+      <p>Infrastructure d'hebergement : serveurs situes en France, operes sur notre propre materiel. Le trafic est chiffre en transit (TLS).</p>
+
+      <h2>8. Cookies et technologies similaires</h2>
+      <p>Le Service n'utilise <strong>aucun cookie de tracking publicitaire</strong>. Les seules donnees stockees dans votre navigateur via localStorage sont :</p>
+      <ul>
+        <li><strong>nostrtrust_theme</strong> : preference de theme (sombre/clair) ;</li>
+        <li><strong>nostrtrust_lang</strong> : preference de langue.</li>
+      </ul>
+      <p>Ces preferences sont strictement fonctionnelles et ne permettent aucune identification ou tracage entre sites.</p>
+
+      <h2>9. Vos droits</h2>
+      <p>Conformement aux articles 15 a 22 du RGPD, vous disposez des droits suivants sur vos donnees :</p>
+      <ul>
+        <li><strong>Droit d'acces</strong> : obtenir une copie des donnees vous concernant ;</li>
+        <li><strong>Droit de rectification</strong> : corriger des donnees inexactes ;</li>
+        <li><strong>Droit a l'effacement</strong> (&laquo;&nbsp;droit a l'oubli&nbsp;&raquo;) : demander la suppression de vos donnees ;</li>
+        <li><strong>Droit a la limitation</strong> : restreindre le traitement de vos donnees ;</li>
+        <li><strong>Droit a la portabilite</strong> : recevoir vos donnees dans un format structuré ;</li>
+        <li><strong>Droit d'opposition</strong> : vous opposer au traitement pour motif legitime.</li>
+      </ul>
+      <p>Pour exercer ces droits, contactez-nous a : <strong>diane@mitcia.fr</strong>. Nous repondrons dans un delai maximum de 30 jours. En cas de desaccord persistant, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">CNIL</a>.</p>
+
+      <h2>10. Securite</h2>
+      <p>Nous mettons en oeuvre des mesures techniques et organisationnelles pour proteger vos donnees : chiffrement en transit (TLS via Cloudflare), acces restreint aux serveurs, surveillance continue, et principe de minimisation (seules les donnees strictement necessaires sont collectees).</p>
+
+      <h2>11. Modifications</h2>
+      <p>Cette politique peut etre mise a jour. Les modifications seront publiees sur cette page avec la date de revision. En cas de changement substantiel, nous vous en informerons par email.</p>
+
+      <h2>12. Contact</h2>
+      <p>Pour toute question relative a cette politique ou a vos donnees : <strong>diane@mitcia.fr</strong></p>
+    </div>
+
+    <!-- EN -->
+    <div class="lang-block" data-lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: June 14, 2026</p>
+
+      <h2>1. Introduction</h2>
+      <p>NostrTrust / NostrGuard ("the Service") is committed to protecting its users' privacy. This privacy policy explains how we collect, use, store, and protect your personal data, in compliance with the General Data Protection Regulation (GDPR).</p>
+
+      <h2>2. Data Controller</h2>
+      <div class="panel">
+        <p><strong>Edouard Morency</strong><br>
+        Contact: diane@mitcia.fr<br>
+        Website: nostrtrust.io</p>
+      </div>
+
+      <h2>3. Data Collected</h2>
+      <p>As part of early access and Service operation, we collect the following data:</p>
+      <ul>
+        <li><strong>Email address</strong>: when signing up for early access (via the /early-access form).</li>
+        <li><strong>Nostr identifiers (npub, NIP-05)</strong>: if you choose to provide them, to tailor the service to your profile.</li>
+        <li><strong>Stated use case</strong>: creator, organization, moderator, or other.</li>
+        <li><strong>Preferred language</strong>: for site display.</li>
+        <li><strong>Technical browsing data</strong>: IP address (SHA-256 hash only for rate limiting, never stored in plaintext), user-agent, request timestamps.</li>
+      </ul>
+
+      <h2>4. Purposes of Processing</h2>
+      <p>Your data is collected for the following purposes:</p>
+      <ul>
+        <li>Managing early access registrations and contacting you at launch;</li>
+        <li>Tailoring the Service to your needs (language, use case);</li>
+        <li>Protecting the Service against abuse (rate limiting, fraudulent submission detection);</li>
+        <li>Improving the Service (anonymous usage statistics).</li>
+      </ul>
+
+      <h2>5. Legal Basis</h2>
+      <p>Processing is based on:</p>
+      <ul>
+        <li><strong>Your consent</strong> (GDPR Art. 6.1.a) for early access registration;</li>
+        <li><strong>Our legitimate interest</strong> (Art. 6.1.f) for Service security and anonymous statistics.</li>
+      </ul>
+
+      <h2>6. Retention Period</h2>
+      <ul>
+        <li><strong>Registration emails</strong>: 3 years from last interaction, or until consent withdrawal.</li>
+        <li><strong>IP hashes (rate limiting)</strong>: sliding 10-minute window (in-memory only).</li>
+        <li><strong>Technical logs</strong>: 30 days maximum.</li>
+      </ul>
+
+      <h2>7. Data Recipients</h2>
+      <p>Your data is processed solely by the NostrTrust team. It is never sold, rented, or shared with third parties, except where required by law.</p>
+      <p>Hosting infrastructure: servers located in France, operated on our own hardware. Traffic is encrypted in transit (TLS).</p>
+
+      <h2>8. Cookies and Similar Technologies</h2>
+      <p>The Service uses <strong>no advertising tracking cookies</strong>. The only data stored in your browser via localStorage is:</p>
+      <ul>
+        <li><strong>nostrtrust_theme</strong>: theme preference (dark/light);</li>
+        <li><strong>nostrtrust_lang</strong>: language preference.</li>
+      </ul>
+      <p>These preferences are strictly functional and do not enable any cross-site identification or tracking.</p>
+
+      <h2>9. Your Rights</h2>
+      <p>Under GDPR Articles 15-22, you have the following rights over your data:</p>
+      <ul>
+        <li><strong>Right of access</strong>: obtain a copy of your data;</li>
+        <li><strong>Right to rectification</strong>: correct inaccurate data;</li>
+        <li><strong>Right to erasure</strong> ("right to be forgotten"): request deletion;</li>
+        <li><strong>Right to restriction</strong>: limit processing of your data;</li>
+        <li><strong>Right to portability</strong>: receive your data in a structured format;</li>
+        <li><strong>Right to object</strong>: object to processing on legitimate grounds.</li>
+      </ul>
+      <p>To exercise these rights, contact us at: <strong>diane@mitcia.fr</strong>. We will respond within 30 days. In case of unresolved dispute, you may lodge a complaint with your local data protection authority.</p>
+
+      <h2>10. Security</h2>
+      <p>We implement technical and organizational measures to protect your data: encryption in transit (TLS via Cloudflare), restricted server access, continuous monitoring, and data minimization (only strictly necessary data is collected).</p>
+
+      <h2>11. Changes</h2>
+      <p>This policy may be updated. Changes will be posted on this page with a revision date. Substantial changes will be communicated via email.</p>
+
+      <h2>12. Contact</h2>
+      <p>For any questions about this policy or your data: <strong>diane@mitcia.fr</strong></p>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p><a href="/">NostrTrust / NostrGuard</a> &mdash; <a href="/privacy/">Politique de confidentialite</a> &mdash; <a href="/terms/">Conditions generales</a> &mdash; <a href="/legal/">Mentions legales</a></p>
+  </footer>
+
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-block').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      const block = document.querySelector(`.lang-block[data-lang="${lang}"]`);
+      const btn = document.querySelector(`.lang-btn[onclick="switchLang('${lang}')"]`);
+      if (block) block.classList.add('active');
+      if (btn) btn.classList.add('active');
+      document.getElementById('langSelector').value = lang;
+    }
+    document.getElementById('langSelector').addEventListener('change', function() {
+      switchLang(this.value);
+    });
+
+    (function() {
+      const themeIcon = document.getElementById('themeIcon');
+      const themeToggle = document.getElementById('themeToggle');
+      function updateTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        themeIcon.textContent = theme === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+      }
+      themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('nostrtrust_theme', next);
+        updateTheme(next);
+      });
+      const stored = localStorage.getItem('nostrtrust_theme');
+      if (stored) updateTheme(stored);
+    })();
+  </script>
+</body>
+</html>

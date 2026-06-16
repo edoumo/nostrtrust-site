@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NostrTrust protects your Nostr identity. NostrGuard detects impersonator profiles, fake NIP-05 claims, and suspicious changes.">
+  <title>NostrTrust - NostrGuard</title>
+  <script>
+  (function() {
+    const stored = localStorage.getItem('nostrtrust_theme');
+    const theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070812;
+      --panel: #0f1427;
+      --panel2: #141a31;
+      --text: #f4f7ff;
+      --muted: #a8b1ca;
+      --soft: #cfd6ea;
+      --accent: #8b5cf6;
+      --accent2: #22d3ee;
+      --ok: #34d399;
+      --line: #27304d;
+      --danger: #fb7185;
+      --shadow: rgba(0, 0, 0, .35);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .30), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .14), transparent 28rem),
+        linear-gradient(180deg, #070812 0%, #080b18 62%, #05060d 100%);
+      --pill-border: rgba(139,92,246,.42);
+      --pill-text: #ddd6fe;
+      --pill-bg: rgba(139,92,246,.13);
+      --tag-text: #bfdbfe;
+      --tag-bg: rgba(34,211,238,.10);
+      --tag-border: rgba(34,211,238,.25);
+      --num-bg: rgba(139,92,246,.18);
+      --num-text: #ddd6fe;
+      --danger-text: #fecdd3;
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel2: #f0f2f7;
+      --text: #0f1220;
+      --muted: #4b556e;
+      --soft: #37405a;
+      --accent: #7c3aed;
+      --accent2: #0891b2;
+      --ok: #059669;
+      --line: #d1d5e3;
+      --danger: #e11d48;
+      --shadow: rgba(0, 0, 0, .08);
+      --body-bg:
+        radial-gradient(circle at 12% 8%, rgba(139, 92, 246, .10), transparent 34rem),
+        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, .06), transparent 28rem),
+        linear-gradient(180deg, #f7f8fb 0%, #ffffff 62%, #eef0f6 100%);
+      --pill-border: rgba(124,58,237,.35);
+      --pill-text: #5b21b6;
+      --pill-bg: rgba(124,58,237,.10);
+      --tag-text: #155e75;
+      --tag-bg: rgba(8,145,178,.08);
+      --tag-border: rgba(8,145,178,.20);
+      --num-bg: rgba(124,58,237,.12);
+      --num-text: #5b21b6;
+      --danger-text: #be123c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--body-bg);
+      color: var(--text);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { padding: 28px 0 18px; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 850; letter-spacing: -.03em; }
+    .mark { width: 38px; height: 38px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 18px 50px rgba(139,92,246,.35); }
+    .navlinks { display: flex; align-items: center; gap: 16px; color: var(--muted); font-size: .95rem; }
+    .navlinks a { text-decoration: none; }
+    .navlinks a:hover { color: var(--text); }
+    .langsel {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .langsel option { background: var(--panel); color: var(--text); }
+    .theme-toggle {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--soft);
+      font-size: .9rem;
+      padding: .4rem .6rem;
+      cursor: pointer;
+      outline: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-cta { text-decoration: none; font-weight: 800; color: var(--text); background: linear-gradient(135deg, var(--accent), #6d28d9); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: .4rem .8rem; }
+    .nav-cta:hover { color: #fff; }
+    .hero { padding: 74px 0 54px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--pill-border, rgba(139,92,246,.42)); border-radius: 999px; padding: .55rem .85rem; color: var(--pill-text, #ddd6fe); background: var(--pill-bg, rgba(139,92,246,.13)); font-weight: 750; font-size: .92rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 6px rgba(52,211,153,.12); }
+    h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.04em; margin: 22px 0; }
+    .lead { font-size: clamp(1.25rem, 2.2vw, 1.7rem); line-height: 1.45; color: var(--soft); max-width: 760px; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 16px; padding: 0 18px; text-decoration: none; font-weight: 850; border: 1px solid var(--line); }
+    .primary { background: linear-gradient(135deg, var(--accent), #6d28d9); border-color: rgba(255,255,255,.08); box-shadow: 0 18px 50px rgba(139,92,246,.30); }
+    .secondary { background: rgba(255,255,255,.04); color: var(--soft); }
+    .panel { border: 1px solid var(--line); border-radius: 30px; background: linear-gradient(145deg, rgba(15,20,39,.94), rgba(20,26,49,.62)); box-shadow: 0 24px 90px var(--shadow); }
+    .monitor { padding: 24px; }
+    .screenbar { display: flex; align-items: center; gap: 8px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .light { width: 10px; height: 10px; border-radius: 50%; background: #475569; }
+    .light:nth-child(1) { background: var(--danger); }
+    .light:nth-child(2) { background: #fbbf24; }
+    .light:nth-child(3) { background: var(--ok); }
+    .alert { margin-top: 20px; padding: 18px; border: 1px solid rgba(251,113,133,.35); background: rgba(251,113,133,.08); border-radius: 22px; }
+    .alert b { color: var(--danger-text, #fecdd3); }
+    .row { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; color: var(--muted); font-size: .96rem; }
+    .score { color: var(--ok); font-weight: 900; }
+    section { padding: 48px 0; }
+    .section-head { max-width: 780px; margin-bottom: 24px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1; letter-spacing: -.06em; margin: 0 0 14px; }
+    .section-head p, .card p, .muted { color: var(--muted); line-height: 1.7; font-size: 1.05rem; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: 26px; background: rgba(255,255,255,.035); }
+    .card h3 { margin: 0 0 10px; font-size: 1.18rem; }
+    .tag { display: inline-flex; margin-bottom: 14px; color: var(--tag-text, #bfdbfe); background: var(--tag-bg, rgba(34,211,238,.10)); border: 1px solid var(--tag-border, rgba(34,211,238,.25)); border-radius: 999px; padding: .36rem .6rem; font-size: .8rem; font-weight: 800; }
+    .steps { display: grid; gap: 12px; }
+    .step { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; padding: 18px; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.03); }
+    .num { width: 42px; height: 42px; border-radius: 15px; display: grid; place-items: center; background: var(--num-bg, rgba(139,92,246,.18)); color: var(--num-text, #ddd6fe); font-weight: 900; }
+    .step h3 { margin: 0 0 6px; }
+    .step p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .statusline { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .chip { border: 1px solid var(--line); border-radius: 999px; padding: .55rem .75rem; color: var(--muted); background: rgba(255,255,255,.035); font-size: .92rem; }
+    footer { padding: 48px 0 64px; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: none; margin: 0 4px; }
+    footer a:hover { color: var(--text); }
+    @media (max-width: 860px) {
+      .hero, .grid { grid-template-columns: 1fr; }
+      .navlinks { display: none; }
+      h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+    }
+    html[data-theme="light"] .dot {
+      box-shadow: 0 0 0 6px rgba(5,150,105,.10);
+    }
+    html[data-theme="light"] .panel {
+      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(240,242,247,.90));
+    }
+    html[data-theme="light"] .alert {
+      border-color: rgba(225,29,72,.25);
+      background: rgba(225,29,72,.05);
+    }
+    html[data-theme="light"] .card {
+      background: rgba(0,0,0,.03);
+    }
+    html[data-theme="light"] .step {
+      background: rgba(0,0,0,.02);
+    }
+    html[data-theme="light"] .chip {
+      background: rgba(0,0,0,.03);
+    }
+    html[data-theme="light"] .form-group input,
+    html[data-theme="light"] .form-group select {
+      background: rgba(0,0,0,.03);
+    }
+    html[data-theme="light"] .theme-toggle {
+      background: rgba(0,0,0,.04);
+      color: var(--muted);
+    }
+    html[data-theme="light"] .langsel {
+      background: rgba(0,0,0,.04);
+      color: var(--soft);
+    }
+    .form-section { padding: 48px 0; }
+    .form-title { margin: 0 0 14px; font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.1; letter-spacing: -.04em; }
+    .form-lead { color: var(--muted); margin: 0 0 24px; line-height: 1.6; }
+    .form-grid { display: grid; gap: 16px; max-width: 560px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { color: var(--soft); font-size: .92rem; }
+    .form-group input,
+    .form-group select {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: .7rem .9rem;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--accent); }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--panel); color: var(--text); }
+    .form-message { font-size: .95rem; min-height: 1.4em; margin-top: 4px; }
+    .form-message.success { color: var(--ok); }
+    .form-message.error { color: var(--danger); }
+    .form-group button[type=submit] { cursor: pointer; border: none; }
+    .form-group button[type=submit]:disabled { opacity: .5; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <div class="brand"><span class="mark" aria-hidden="true"></span><span>NostrTrust</span></div>
+      <div class="navlinks">
+        <a class="nav-cta" href="#early-access" id="navEarlyAccess">Request early access</a>
+        <a href="#scenarios" id="navScenarios">Scenarios</a>
+        <a href="#how" id="navHow">How it works</a>
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <select id="langSelector" class="langsel" aria-label="Select language">
+          <option value="en">&#127468;&#127463; English</option>
+        </select>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <span class="pill"><span class="dot"></span> <span id="pillStatus">NostrGuard is being prepared</span></span>
+        <h1 id="heroTitle">Protect your Nostr identity before impersonators gain trust.</h1>
+        <p class="lead" id="heroLead">NostrTrust is a trust and identity protection layer for Nostr. The first product, NostrGuard, monitors public signals that can damage credibility: lookalike profiles, fake NIP-05 claims, and suspicious account changes.</p>
+        <div class="actions">
+          <a class="btn primary" href="#early-access" id="btnEarlyAccess">Request early access</a>
+          <a class="btn secondary" href="#scenarios" id="btnScenarios">See concrete scenarios</a>
+        </div>
+        <div class="statusline" aria-label="project status">
+          <span class="chip" id="statusPublic">Public site: online</span>
+          <span class="chip" id="statusEngine">Monitoring engine: coming soon</span>
+        </div>
+      </div>
+
+      <aside class="panel monitor" aria-label="NostrGuard example alert">
+        <div class="screenbar"><span class="light"></span><span class="light"></span><span class="light"></span></div>
+        <div class="alert">
+          <b id="alertTitle">Impersonation risk detected</b>
+          <div class="row"><span id="alertOriginal">Original profile</span><span>@founder.example</span></div>
+          <div class="row"><span id="alertSuspicious">Suspicious profile</span><span>@f0under.example</span></div>
+          <div class="row"><span id="alertSimilarity">Name similarity</span><span class="score">94%</span></div>
+          <div class="row"><span id="alertNip05">NIP-05 claim</span><span id="alertNip05Value">new domain, unverified</span></div>
+        </div>
+        <p class="muted" id="alertDisclaimer">Example only. The production scanner will focus on public Nostr events and reviewable evidence, without asking for private keys.</p>
+      </aside>
+    </section>
+
+    <section id="scenarios" class="wrap">
+      <div class="section-head">
+        <h2 id="scenariosTitle">Built around real abuse scenarios.</h2>
+        <p id="scenariosLead">NostrGuard is designed for the moments where a simple fake profile can create business, reputation, or community damage.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <span class="tag" id="scenario1Tag">Creator</span>
+          <h3 id="scenario1Title">A fake account starts DMing your audience.</h3>
+          <p id="scenario1Desc">NostrGuard flags a newly active profile with a very similar name, avatar, and bio before followers start trusting the wrong npub.</p>
+        </article>
+        <article class="card">
+          <span class="tag" id="scenario2Tag">Organization</span>
+          <h3 id="scenario2Title">A counterfeit NIP-05 identity appears.</h3>
+          <p id="scenario2Desc">The system checks identity claims and raises an alert when a profile presents a confusing or suspicious verification pattern.</p>
+        </article>
+        <article class="card">
+          <span class="tag" id="scenario3Tag">Community</span>
+          <h3 id="scenario3Title">Moderators need evidence, not panic.</h3>
+          <p id="scenario3Desc">Alerts are prepared as reviewable dossiers: what changed, which public events support the finding, and why it matters.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="wrap">
+      <div class="panel" style="padding: clamp(22px, 4vw, 34px);">
+        <div class="section-head">
+          <h2 id="howTitle">How the first version will work.</h2>
+          <p id="howLead">Start small, stay useful, and keep the product simple enough to understand.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><h3 id="step1Title">Watch known identities</h3><p id="step1Desc">Track a list of npubs, NIP-05 names, profile names, and trusted domains that matter to a person or organization.</p></div></div>
+          <div class="step"><div class="num">2</div><div><h3 id="step2Title">Compare public signals</h3><p id="step2Desc">Look for similarity, sudden metadata changes, reused images, suspicious domain claims, and new profiles designed to confuse.</p></div></div>
+          <div class="step"><div class="num">3</div><div><h3 id="step3Title">Send useful alerts</h3><p id="step3Desc">Deliver concise evidence to the right channel so a human can confirm, dismiss, or escalate without digging through raw events.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="early-access" class="wrap form-section">
+    <h2 class="form-title" id="formTitle">Request early access</h2>
+    <p class="form-lead" id="formLead">Be notified as soon as NostrGuard can watch your identity.</p>
+    <form id="earlyAccessForm" class="form-grid" novalidate>
+      <div class="form-group">
+        <label for="eaEmail" id="labelEmail">Email address *</label>
+        <input type="email" id="eaEmail" name="email" required maxlength="254">
+      </div>
+      <div class="form-group">
+        <label for="eaNpub" id="labelNpub">Your Nostr npub (optional)</label>
+        <input type="text" id="eaNpub" name="npub" maxlength="128">
+      </div>
+      <div class="form-group">
+        <label for="eaNip05" id="labelNip05">Your NIP-05 (optional)</label>
+        <input type="text" id="eaNip05" name="nip05" maxlength="256">
+      </div>
+      <div class="form-group">
+        <label for="eaUseCase" id="labelUseCase">Primary use case</label>
+        <select id="eaUseCase" name="useCase">
+          <option value="creator" id="optCreator">Creator / Influencer</option>
+          <option value="organization" id="optOrg">Organization / Brand</option>
+          <option value="moderator" id="optMod">Community moderator</option>
+          <option value="other" id="optOther">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <button type="submit" class="btn primary" id="btnSubmit">Sign up</button>
+        <div id="formMessage" class="form-message" aria-live="polite"></div>
+      </div>
+    </form>
+  </section>
+
+  <footer class="wrap">
+    <div id="footer">
+      <a href="/privacy/" id="footerPrivacy">Privacy</a> &middot;
+      <a href="/terms/" id="footerTerms">Terms</a> &middot;
+      <a href="/legal/" id="footerLegal">Legal</a>
+    </div>
+  </footer>
+
+  <script src="i18n.js"></script>
+
+  <script>
+    (function() {
+      const themeIcon = document.getElementById('themeIcon');
+      const themeToggle = document.getElementById('themeToggle');
+      if (!themeToggle) return;
+
+      function updateThemeUI(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        const lang = typeof getLang === 'function' ? getLang() : 'en';
+        const label = theme === 'dark' ? (typeof t === 'function' ? t('themeToggleDark', lang) : 'Dark mode') : (typeof t === 'function' ? t('themeToggleLight', lang) : 'Light mode');
+        themeToggle.setAttribute('aria-label', label);
+        themeToggle.setAttribute('title', label);
+        themeToggle.setAttribute('aria-pressed', String(theme === 'dark'));
+        themeIcon.textContent = theme === 'dark' ? '\u2600\ufe0f' : '\ud83c\udf19';
+      }
+
+      function getStoredTheme() {
+        const stored = localStorage.getItem('nostrtrust_theme');
+        return stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+
+      themeToggle.addEventListener('click', function() {
+        const current = document.documentElement.getAttribute('data-theme') || getStoredTheme();
+        const next = current === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('nostrtrust_theme', next);
+        updateThemeUI(next);
+
+        // Update language-aware label after language is ready
+        setTimeout(function() {
+          const lang = typeof getLang === 'function' ? getLang() : 'en';
+          const label = next === 'dark' ? (typeof t === 'function' ? t('themeToggleDark', lang) : 'Dark mode') : (typeof t === 'function' ? t('themeToggleLight', lang) : 'Light mode');
+          themeToggle.setAttribute('aria-label', label);
+          themeToggle.setAttribute('title', label);
+        }, 0);
+      });
+
+      updateThemeUI(getStoredTheme());
+    })();
+  </script>
+
+  <script>
+    (function() {
+      const form = document.getElementById('earlyAccessForm');
+      if (!form) return;
+
+      const msg = document.getElementById('formMessage');
+      const btn = document.getElementById('btnSubmit');
+
+      function getApiBase() {
+        const host = location.hostname;
+        if (host === 'localhost' || host === '127.0.0.1') {
+          return 'http://localhost:8000';
+        }
+        return '';
+      }
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        if (btn.disabled) return;
+        btn.disabled = true;
+        msg.textContent = '';
+        msg.className = 'form-message';
+
+        const payload = {
+          email: form.email.value.trim(),
+          npub: form.npub.value.trim() || null,
+          nip05: form.nip05.value.trim() || null,
+          use_case: form.useCase.value || null,
+          locale: getLang(),
+        };
+
+        try {
+          const r = await fetch(getApiBase() + '/api/early-access', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (r.status === 201) {
+            msg.textContent = t('submitSuccess', getLang());
+            msg.classList.add('success');
+            form.reset();
+          } else if (r.status === 409) {
+            msg.textContent = t('submitConflict', getLang());
+            msg.classList.add('error');
+          } else if (r.status === 422) {
+            msg.textContent = t('submitInvalid', getLang());
+            msg.classList.add('error');
+          } else {
+            msg.textContent = t('submitError', getLang());
+            msg.classList.add('error');
+          }
+        } catch (err) {
+          msg.textContent = t('submitError', getLang());
+          msg.classList.add('error');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
